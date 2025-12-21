@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Janala</title>
+    <!-- DaisyUl And Tailwind -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Font Awesome Links -->
+    <script src="https://kit.fontawesome.com/ea12aba3f5.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <!-- Header Area -->
+    <header class="bg-slate-300">
+        <!-- Main NavBar -->
+        <nav class="py-5 w-[95%] mx-auto flex justify-between ">
+            <!-- Logo Area -->
+            <div class="logoArea flex gap-2 items-center">
+                <span>English</span><img src="assets/logo.png" alt="Site Logo"><span>Janala</span>
+            </div>
+            <!-- Buttons Area -->
+            <div>
+                <button class="btn btn-outline">FAQ</button>
+                <button class="btn btn-outline">LEARN</button>
+                <button class="btn btn-outline">LOG OUT</button>
+            </div>
+        </nav>
+        <hr class="bg-slate-700">
+    </header>
+    <div class="banner-area w-[95%] mx-auto flex justify-between items-center ">
+        <div class="text-area space-y-4  w-[45%]">
+            <h2 class="text-4xl font-bold"> <span class="text-blue-600">English</span> is Easy</h2>
+            <p>আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি যদি নতুন হন অথবা আপনার দক্ষতা বাড়াতে চান, আমাদের
+                Interactive Lessons আপনাকে নিয়ে যাবে অন্য একটি Level এ</p>
+            <!-- Login Input -->
+            <div class="flex flex-col gap-5 w-[50%]">
+                <input class="p-2 rounded-sm" id="userName" type="text" placeholder="Enter Your Name">
+                <input class="p-2 rounded-sm" type="password" name="" id="loginCode" placeholder="Enter Your Code">
+                <button class="btn bg-[#422AD5] w-[40%] text-white" onclick="checkingUserNCode()">Get Started</button>
+            </div>
+        </div>
+        <div class="profile-area  ">
+            <img class="w-[650px]  " src="assets/hero-student.png" alt="hero student logo">
+        </div>
+    </div>
+    <!-- Main Content -->
+    <section class="main">
+        <div class="learn space-y-4">
+            <h3 class=" text-3xl font-bold text-center"><span class="text-blue-600"> Let's</span> Learn Vocabularies
+            </h3>
+            <div class="flex justify-center gap-3">
+                <button class="btn btn-outline text-[#422AD5]"><i class="fa-solid fa-book-open"></i>Lesson 1</button>
+                <button class="btn btn-outline text-[#422AD5]"><i class="fa-solid fa-book-open"></i> Lesson 2</button>
+                <button class="btn btn-outline text-[#422AD5]"><i class="fa-solid fa-book-open"></i> Lesson 3</button>
+                <button class="btn btn-outline text-[#422AD5]"><i class="fa-solid fa-book-open"></i> Lesson 4</button>
+                <button class="btn btn-outline text-[#422AD5]"><i class="fa-solid fa-book-open"></i> Lesson 5</button>
+                <button class="btn btn-outline text-[#422AD5]"><i class="fa-solid fa-book-open"></i> Lesson 6</button>
+                <button class="btn btn-outline text-[#422AD5]"><i class="fa-solid fa-book-open"></i> Lesson 7</button>
+                <button class="btn btn-outline text-[#422AD5]"><i class="fa-solid fa-book-open"></i> Lesson 8</button>
+            </div>
+            <div id="wordContainer" class="bg-[#F8F8F8]">
+                <div>
+
+                </div>
+            </div>
+        </div>
+        <!-- FAQ Area -->
+        <div class="faq"></div>
+    </section>
+    <!-- Footer Area -->
+     <hr>
+    <footer class="w-[95%] mx-auto py-14 flex justify-between items-center ">
+        <div class="space-y-5">
+            <div class="logoArea flex gap-2 items-center">
+                <span class="font-semibold">English</span><img src="assets/logo.png" alt="Site Logo"><span>Janala</span>
+            </div>
+            <div>
+                <h4 class="font-semibold">ইংরেজি শিখুন সহজে</h4>
+                <h4>Providing ED-TECH Application science 2025</h4>
+            </div>
+        </div>
+        <div>
+            <h4>Follow Us</h4>
+            <ul class="flex gap-3">
+                <li><i class="fa-brands fa-facebook"></i></li>
+                <li><i class="fa-brands fa-youtube"></i></li>
+                <li><i class="fa-brands fa-instagram"></i></li>
+            </ul>
+        </div>
+    </footer>
+</body>
+
+<!-- Scripts Links -->
+<script src="scripts/index.js"></script>
+
+</html>

@@ -10,11 +10,47 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <!-- Font Awesome Links -->
     <script src="https://kit.fontawesome.com/ea12aba3f5.js" crossorigin="anonymous"></script>
+    <!-- Style Css -->
+    <style>
+        .fa-arrow-up {
+            background-color: #434343;
+            padding: 10px;
+            color: white;
+            border-radius: 8px;
+            font-size: 20px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background: transparent;
+            border: 1px solid #422AD5;
+            /* blue */
+            color: #422AD5;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #422AD5;
+            color: #ffffff;
+        }
+        #synonyms .btn {
+            background-color: #EDF7FF;
+            color: #434343;
+            border: none;
+        }
+        #synonyms .btn:hover {
+            background-color: #939393;
+            color: #f2f1f1;
+        }
+    </style>
 </head>
 
 <body>
     <!-- Header Area -->
-    <header class="bg-slate-300">
+    <header class="bg-slate-300  " id="header">
         <!-- Main NavBar -->
         <nav class="py-5 w-[95%] mx-auto flex justify-between ">
             <!-- Logo Area -->
@@ -23,14 +59,21 @@
             </div>
             <!-- Buttons Area -->
             <div>
-                <button class="btn btn-outline">FAQ</button>
-                <button class="btn btn-outline">LEARN</button>
-                <button class="btn btn-outline">LOG OUT</button>
+                <button onclick="moveToSection('learnArea')"
+                    class="btn btn-outline hover:bg-[#422AD5] hover:text-white text-[#422AD5]">LEARN</button>
+                <button onclick="moveToSection('faqArea')"
+                    class="btn btn-outline hover:bg-[#422AD5] hover:text-white text-[#422AD5]">FAQ</button>
+                <button class="btn btn-outline hover:bg-[#422AD5] hover:text-white text-[#422AD5]">LOG OUT</button>
             </div>
         </nav>
         <hr class="bg-slate-700">
     </header>
-    <div class="banner-area w-[95%] mx-auto flex justify-between items-center ">
+    <!-- Scroll To Top -->
+    <div id="scrollToTop" class="sticky top-[75%] left-[95%] w-8 z-10 hidden" onclick="moveToSection('header')">
+        <i class="fa-etch fa-solid fa-arrow-up text-3xl font-bold "></i>
+    </div>
+    <!-- Banner Area -->
+    <div id="bannerArea" class="banner-area w-[95%] mx-auto flex justify-between items-center ">
         <div class="text-area space-y-4  w-[45%]">
             <h2 class="text-4xl font-bold"> <span class="text-blue-600">English</span> is Easy</h2>
             <p>আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি যদি নতুন হন অথবা আপনার দক্ষতা বাড়াতে চান, আমাদের
@@ -39,7 +82,7 @@
             <div class="flex flex-col gap-5 w-[50%]">
                 <input class="p-2 rounded-sm" id="userName" type="text" placeholder="Enter Your Name">
                 <input class="p-2 rounded-sm" type="password" name="" id="loginCode" placeholder="Enter Your Code">
-                <button class="btn bg-[#422AD5] w-[40%] text-white" onclick="checkingUserNCode()">Get Started</button>
+                <button class="btn bg-[#422AD5] w-[50%] text-white" onclick="checkingUserNCode()">Get Started</button>
             </div>
         </div>
         <div class="profile-area  ">
@@ -47,32 +90,79 @@
         </div>
     </div>
     <!-- Main Content -->
-    <section class="main">
-        <div class="learn space-y-4">
+    <section class="main  hidden my-20" id="mainContainer">
+        <div class="learn space-y-4" id="learnArea">
             <h3 class=" text-3xl font-bold text-center"><span class="text-blue-600"> Let's</span> Learn Vocabularies
             </h3>
-            <div class="flex justify-center gap-3">
-                <button class="btn btn-outline text-[#422AD5]"><i class="fa-solid fa-book-open"></i>Lesson 1</button>
-                <button class="btn btn-outline text-[#422AD5]"><i class="fa-solid fa-book-open"></i> Lesson 2</button>
-                <button class="btn btn-outline text-[#422AD5]"><i class="fa-solid fa-book-open"></i> Lesson 3</button>
-                <button class="btn btn-outline text-[#422AD5]"><i class="fa-solid fa-book-open"></i> Lesson 4</button>
-                <button class="btn btn-outline text-[#422AD5]"><i class="fa-solid fa-book-open"></i> Lesson 5</button>
-                <button class="btn btn-outline text-[#422AD5]"><i class="fa-solid fa-book-open"></i> Lesson 6</button>
-                <button class="btn btn-outline text-[#422AD5]"><i class="fa-solid fa-book-open"></i> Lesson 7</button>
-                <button class="btn btn-outline text-[#422AD5]"><i class="fa-solid fa-book-open"></i> Lesson 8</button>
-            </div>
-            <div id="wordContainer" class="bg-[#F8F8F8]">
-                <div>
+            <div id="btnContainer" class="flex justify-center gap-3">
 
+            </div>
+            <div id="wordly ">
+                <div id="wordContainer"
+                    class=" bg-[#d3d3d352] w-[95%] mx-auto px-4 rounded-md py-6   grid-cols-3 gap-4 content-center">
+                    <!-- If There is no Video -->
+                    <div class="text-center space-y-4  " id="showIfNoContnet">
+                        <h4 class="text-gray-600 text-xs">আপনি এখনো কোন Lesson Select করেন নি</h4>
+                        <h2 class="font-semibold text-2xl">একটি Lesson Select করুন।</h2>
+                    </div>
+                    <!-- IF There is Videos -->
+                </div>
+            </div>
+            <!-- Open the modal using ID.showModal() method -->
+            <!-- <button class="btn" onclick="my_modal_2.showModal()">open modal</button> -->
+            <dialog id="my_modal_2" class="modal">
+                <div class="modal-box" id="modalContainer">
+                    <!-- Words Details Modal -->
+                     
+                </div>
+                <form method="dialog" class="modal-backdrop">
+                    <button>close</button>
+                </form>
+            </dialog>
+        </div>
+        <!-- Frequently Asked Questions Area -->
+        <div class="faq w-[95%] mx-auto my-20" id="faqArea">
+            <h2 class="font-bold text-4xl text-center"> <span class="text-[#00BCFF]">Frequently</span> Asked Questions
+            </h2>
+            <!-- Accordion Area -->
+            <div class="mt-10 z-0">
+                <div class="collapse collapse-plus bg-base-100 border border-base-300">
+                    <input type="radio" name="my-accordion-3" checked="checked" />
+                    <div class="collapse-title font-semibold">1. How can I start learning English on this website?</div>
+                    <div class="collapse-content text-sm">Click the "Sign Up" button in the top right corner and follow
+                        the registration process.</div>
+                </div>
+                <div class="collapse collapse-plus bg-base-100 border border-base-300">
+                    <input type="radio" name="my-accordion-3" />
+                    <div class="collapse-title font-semibold">2. Is this website free to use?</div>
+                    <div class="collapse-content text-sm">Click on "Forgot Password" on the login page and follow the
+                        instructions sent to your email.</div>
+                </div>
+                <div class="collapse collapse-plus bg-base-100 border border-base-300">
+                    <input type="radio" name="my-accordion-3" />
+                    <div class="collapse-title font-semibold">3.Do I need to create an account?</div>
+                    <div class="collapse-content text-sm">Go to "My Account" settings and select "Edit Profile" to make
+                        changes.</div>
+                </div>
+                <div class="collapse collapse-plus bg-base-100 border border-base-300">
+                    <input type="radio" name="my-accordion-3" />
+                    <div class="collapse-title font-semibold">4. How can I build my English vocabulary?</div>
+                    <div class="collapse-content text-sm">Go to "My Account" settings and select "Edit Profile" to make
+                        changes.</div>
+                </div>
+                <div class="collapse collapse-plus bg-base-100 border border-base-300">
+                    <input type="radio" name="my-accordion-3" />
+                    <div class="collapse-title font-semibold">5. Do you offer certificates for completed courses?</div>
+                    <div class="collapse-content text-sm">Go to "My Account" settings and select "Edit Profile" to make
+                        changes.</div>
                 </div>
             </div>
         </div>
-        <!-- FAQ Area -->
-        <div class="faq"></div>
     </section>
     <!-- Footer Area -->
-     <hr>
-    <footer class="w-[95%] mx-auto py-14 flex justify-between items-center ">
+    <hr>
+    <footer class="w-[95%] mx-auto py-10 flex justify-between items-center ">
+        <!-- Footer -->
         <div class="space-y-5">
             <div class="logoArea flex gap-2 items-center">
                 <span class="font-semibold">English</span><img src="assets/logo.png" alt="Site Logo"><span>Janala</span>
@@ -85,9 +175,9 @@
         <div>
             <h4>Follow Us</h4>
             <ul class="flex gap-3">
-                <li><i class="fa-brands fa-facebook"></i></li>
-                <li><i class="fa-brands fa-youtube"></i></li>
-                <li><i class="fa-brands fa-instagram"></i></li>
+                <li><a href="#"><i class="fa-brands fa-facebook text-xl"></i></a></li>
+                <li><a href="#"><i class="fa-brands fa-youtube text-xl"></i></a></li>
+                <li><a href="#"><i class="fa-brands fa-instagram text-xl"></i></a></li>
             </ul>
         </div>
     </footer>

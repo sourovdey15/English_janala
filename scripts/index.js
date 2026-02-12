@@ -81,7 +81,7 @@ function wordsToShow(allWords) {
         return;
     }
     wordContainer.innerHTML = " "
-    for (const words of allWords) {
+    for (const words of allWords) { 
         document.getElementById('wordContainer').classList.add('grid');
         const wordsDiv = document.createElement('div');
         wordsDiv.innerHTML = `
@@ -94,27 +94,31 @@ function wordsToShow(allWords) {
                     </div>
                     <div class="icon-area flex justify-between">
                         <i onClick="getWordsDetails(${words.id})" class="fa-solid fa-circle-info bg-slate-200 p-2 rounded"></i>
-                        <i class="fa-solid fa-volume-high bg-slate-200 p-2 rounded"></i>
+                        <i onClick="speckWord(${words.word})" class="fa-solid fa-volume-high bg-slate-200 p-2 rounded"></i>
                     </div>
                 </div>
             </div>
         `
         wordContainer.appendChild(wordsDiv);
     }
+    
 };
-
+// Speck Word
+    function speckWord(data) {
+        console.log(data);
+    }
 // Fetch Details Data
 function getWordsDetails(wordId) {
     fetch(`https://openapi.programming-hero.com/api/word/${wordId}`)
         .then(res => res.json())
-        .then(res => showWordDetails(res.data))
+        .then(res => showWordDetails(res.data)) 
 }
 
 
 
 // Getting Words Details 
 function showWordDetails(getWordID) {
-    console.log(getWordID);
+    console.log(getWordID.word);
     my_modal_2.showModal()
     const modalContainer = document.getElementById('modalContainer');
     modalContainer.innerHTML = ` 
@@ -136,18 +140,20 @@ function showWordDetails(getWordID) {
             </div>
         </div>
     `
-    const synonyms = getWordID.synonyms; 
-    for( const synonym of synonyms){
-       const getSynonymsID = document.getElementById("synonyms");
-       console.log(synonym)
+    const synonyms = getWordID.synonyms;
+    for (const synonym of synonyms) {
+        const getSynonymsID = document.getElementById("synonyms");
         const cyBtn = document.createElement('button');
         cyBtn.innerText = synonym;
-        cyBtn.className ='btn btn-outline';
+        cyBtn.className = 'btn btn-outline';
         getSynonymsID.appendChild(cyBtn);
     }
+
+    
 }
 
 
 // getWords();
+
 
 
